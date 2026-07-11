@@ -19,7 +19,7 @@ dev_dependencies:
   g_lints:
     git:
       url: https://github.com/ahmedalaagenina/g_lints.git
-      ref: v1.0.0 # pin a tag — upgrades should be deliberate
+      ref: main
 ```
 
 In `analysis_options.yaml` (new project — that's the whole file):
