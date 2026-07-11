@@ -1,0 +1,3 @@
+# Dogfood our own strict tier (this package has no Dart code, but any
+# future tooling/scripts added here will be held to the highest standard).
+include: package:g_lints/strict.yaml

@@ -1,0 +1,74 @@
+# g_lints BASELINE tier — safe for ANY project, including legacy code.
+#
+# Everything here reports at INFO: visible in the IDE as a learning tool,
+# never fails `flutter analyze`, never blocks CI. Adopt it on day one.
+#
+# Severity levels:
+#   info    -> Shows in IDE, doesn't break the build. (Good for learning)
+#   warning -> Fails `flutter analyze` and blocks CI.
+#   error   -> Strictly forbidden.
+#
+# Elevation policy: a rule is promoted to warning/error only when it
+# (a) catches an always-a-bug pattern and (b) has ZERO violations in the
+# codebase. Protect the future, don't punish the past. Each project keeps
+# its own graduation list in its local analysis_options.yaml; brand-new
+# projects skip all of that and include strict.yaml instead.
+#
+# Tip: Run `dart fix --apply && dart format .` to auto-fix styling issues.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # Ignore generated files since we don't write or format them manually.
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gr.dart"
+    - "**/*.mocks.dart"
+    - "**/*.config.dart"
+    - "**/generated/**"
+    - "build/**"
+
+linter:
+  rules:
+    # Note: 'flutter_lints' already includes ~100 core rules.
+    # Below are our custom additions for better code architecture.
+
+    # --- Memory & Leaks ---
+    # Both stay at info permanently: they can false-positive when another
+    # class owns the cleanup. Suppress per-line with // ignore: if needed.
+    cancel_subscriptions: true # Always cancel StreamSubscriptions (e.g., in dispose).
+    close_sinks: true # Always close Sinks and StreamControllers.
+
+    # --- Async & Types ---
+    unawaited_futures: true # Always await Futures or wrap in unawaited() to prevent silent failures.
+    throw_in_finally: true # Enforces safe finally blocks.
+    only_throw_errors: true # Enforces throwing proper errors.
+    avoid_dynamic_calls: true # Enforces strong typing.
+    always_declare_return_types: true # Explicit return types make APIs clear.
+    test_types_in_equals: true # Enforces safe equality checks.
+    unnecessary_statements: true # Enforces meaningful statements.
+    no_adjacent_strings_in_list: true # Prevents list comma typos.
+    literal_only_boolean_expressions: true # Prevents dummy conditions.
+    avoid_type_to_string: true # Enforces safe type logging.
+    prefer_void_to_null: true # Use 'void' instead of 'Null' for empty returns.
+
+    # --- Performance ---
+    prefer_const_constructors: true # Use 'const' widgets to improve UI performance.
+    prefer_const_literals_to_create_immutables: true # Use 'const' for Lists/Maps inside const widgets.
+    use_colored_box: true # ColoredBox is faster/lighter than Container(color: ...).
+    use_decorated_box: true # DecoratedBox is faster/lighter than Container(decoration: ...).
+
+    # --- Clean Code & Style ---
+    prefer_single_quotes: true # Standardizes quotes to '' instead of "".
+    directives_ordering: true # Alphabetizes and organizes imports.
+    always_use_package_imports: true # Forces 'package:x' instead of relative paths '../../'.
+    prefer_final_locals: true # Variables that don't change must be 'final'.
+    avoid_redundant_argument_values: true # Removes arguments if they already match the default value.
+
+    # --- Deliberately NOT enabled (evaluated — don't re-litigate) ---
+    # discarded_futures: flags idiomatic Flutter (async calls from onPressed). unawaited_futures covers the dangerous cases.
+    # avoid_slow_async_io: recommends sync file I/O, which blocks the UI isolate and drops frames.
+    # require_trailing_commas: owned by `dart format` since Dart 3.7.
+    # avoid_catches_without_on_clauses: bare catch is legitimate at error-reporting boundaries (crash handlers, guards).
+    # avoid_types_on_closure_parameters: bans a form devs use deliberately for readability; pure style.

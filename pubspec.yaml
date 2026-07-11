@@ -1,0 +1,15 @@
+name: g_lints
+description: >-
+  Shared analysis options for our Flutter projects. Baseline tier for
+  existing codebases (nothing breaks the build), strict tier for
+  greenfield projects (full enforcement from day one).
+version: 1.0.0
+repository: https://github.com/ahmedalaagenina/g_lints
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  # Regular dependency (not dev): consumers need it resolved so that
+  # `include: package:flutter_lints/flutter.yaml` inside our tiers works.
+  flutter_lints: ^6.0.0
