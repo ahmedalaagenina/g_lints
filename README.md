@@ -39,7 +39,7 @@ analyzer:
     avoid_print: error
     use_build_context_synchronously: warning
     # WAITING ROOM — promote when the count reaches 0:
-    # unawaited_futures: warning   # 74 left
+    # unawaited_futures: warning   
 ```
 
 ## The elevation policy
