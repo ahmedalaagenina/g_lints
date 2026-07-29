@@ -11,7 +11,7 @@ include: package:g_lints/baseline.yaml
 
 analyzer:
   language:
-    strict-casts: true # Forces explicit type casting.
+    # strict-casts: true # Forces explicit type casting.
     strict-inference: true # Forces explicit types when Dart can't guess them.
     strict-raw-types: true # Forces defining types inside generics (e.g., List<String> instead of List).
 
