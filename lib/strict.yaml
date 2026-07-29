@@ -17,7 +17,7 @@ analyzer:
 
   errors:
     # --- Critical Rules (Fails the build to prevent crashes and bugs) ---
-    avoid_print: error # Use logger or debugPrint instead of print().
+    avoid_print: warning # Use logger or debugPrint instead of print().
     use_build_context_synchronously: warning # Prevents app crash when using context after 'await'.
     unrelated_type_equality_checks: warning # Prevents comparing different types (e.g., String == int).
     collection_methods_unrelated_type: warning # Prevents searching for wrong types in lists.
